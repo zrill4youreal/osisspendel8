@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSIS SMPN 8 Prabumulih</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* Theme Variables */
+        :root {
+            --bg-primary: #667eea;
+            --bg-secondary: #764ba2;
+            --text-primary: #ffffff;
+            --card-bg: #ffffff;
+            --card-text: #1f2937;
+        }
+
+        .theme-neon {
+            --bg-primary: #ff006e;
+            --bg-secondary: #8338ec;
+            --text-primary: #ffbe0b;
+            --card-bg: #1a1a2e;
+            --card-text: #ffffff;
+        }
+
+        .theme-gold {
+            --bg-primary: #d4af37;
+            --bg-secondary: #aa8c2b;
+            --text-primary: #ffffff;
+            --card-bg: #fff8e1;
+            --card-text: #5d4e37;
+        }
+
+        .theme-nebula {
+            --bg-primary: #5f0a87;
+            --bg-secondary: #a4508b;
+            --text-primary: #ffffff;
+            --card-bg: #2d1b4e;
+            --card-text: #f0e6ff;
+        }
+
+        .theme-ocean {
+            --bg-primary: #006994;
+            --bg-secondary: #0099cc;
+            --text-primary: #e0f7fa;
+            --card-bg: #e0f2f1;
+            --card-text: #004d61;
+        }
+
+        .theme-midnight {
+            --bg-primary: #0f0e17;
+            --bg-secondary: #1a1a2e;
+            --text-primary: #fffffe;
+            --card-bg: #16161a;
+            --card-text: #94a1b2;
+        }
+
+        .theme-sakura {
+            --bg-primary: #ff6b9d;
+            --bg-secondary: #c44569;
+            --text-primary: #ffffff;
+            --card-bg: #fff0f5;
+            --card-text: #8b4569;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .card-themed {
+            background: var(--card-bg);
+            color: var(--card-text);
+        }
+
+        .text-themed {
+            color: var(--text-primary);
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation: fall linear infinite;
+            color: white;
+            font-size: 1.5em;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: white;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .org-chart-line {
+            border-left: 2px dashed var(--bg-primary);
+            height: 40px;
+            margin: 0 auto;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .theme-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.5em;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-panel {
+            position: fixed;
+            right: 20px;
+            top: 100px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .theme-panel.hidden {
+            display: none;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 400px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            color: white;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev {
+            left: 20px;
+        }
+
+        .slider-btn.next {
+            right: 20px;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f8f9ff;
+        }
+
+        .photo-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--bg-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-primary);
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-menu a {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #10b981;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.error {
+            background: #ef4444;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .bidang-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bidang-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .bidang-card:hover::before {
+            left: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .theme-panel {
+                right: 10px;
+                left: 10px;
+                top: 80px;
+            }
+
+            .slide {
+                height: 250px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .countdown-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .logo-spin {
+            animation: logoSpin 2s ease-in-out infinite;
+        }
+
+        @keyframes logoSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body><!-- LOADING SCREEN -->
+  <div id="loading-screen" class="fixed inset-0 z-[9999] gradient-bg flex items-center justify-center">
+   <div class="text-center">
+    <div class="mb-8 relative">
+     <div class="w-40 h-40 mx-auto relative">
+      <div class="absolute inset-0 border-8 border-white border-opacity-20 rounded-full"></div>
+      <div class="absolute inset-0 border-8 border-white border-t-transparent rounded-full animate-spin"></div>
+      <div class="absolute inset-0 flex items-center justify-center p-6 bg-white rounded-full"><img src="https://files.catbox.moe/iso8ak.png" alt="Logo OSIS" class="w-full h-full object-contain drop-shadow-2xl logo-spin" style="mix-blend-mode: multiply;">
+      </div>
+     </div>
+    </div>
+    <h2 class="text-4xl font-bold text-white mb-4 animate-pulse">OSIS SPENDEL</h2>
+    <p class="text-xl text-white opacity-90 mb-6">Sabar Lagi Loading...</p>
+    <div class="w-64 h-2 bg-white bg-opacity-20 rounded-full mx-auto overflow-hidden">
+     <div id="loading-bar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%"></div>
+    </div>
+    <p id="loading-text" class="text-white mt-4 opacity-75">0%</p>
+   </div>
+  </div>
+  <div id="snow-container"></div>
+  <div id="particles-container"></div><!-- MUSIC PLAYER -->
+  <div id="music-player" class="fixed left-20px bottom-20px z-[1000] bg-white rounded-2xl shadow-2xl p-4" style="left: 20px; bottom: 20px;">
+   <div class="flex items-center gap-4"><button id="music-toggle" class="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-purple-800 text-white flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-lg"> ▶️ </button>
+    <div id="music-info" class="flex-1 min-w-0">
+     <p class="font-bold text-gray-800 truncate text-sm">Background Music</p>
+     <p class="text-xs text-gray-500">Klik untuk memutar musik</p>
+    </div><button id="music-settings" class="w-10 h-10 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-xl transition"> ⚙️ </button>
+   </div>
+   <div id="music-controls" class="mt-3 hidden"><input type="text" id="music-url" placeholder="Masukkan URL musik (MP3)" class="w-full p-2 border-2 border-gray-300 rounded-lg text-sm mb-2 focus:border-purple-500 focus:outline-none">
+    <div class="flex items-center gap-2 mb-2"><span class="text-xs text-gray-600">Volume:</span> <input type="range" id="volume-control" min="0" max="100" value="50" class="flex-1"> <span id="volume-text" class="text-xs font-bold text-purple-600">50%</span>
+    </div><button id="save-music" class="w-full bg-gradient-to-r from-purple-600 to-purple-800 text-white py-2 rounded-lg text-sm font-bold hover:scale-105 transition"> Simpan URL Musik </button>
+   </div>
+   <audio id="audio-player" loop></audio>
+  </div><button id="theme-toggle" class="theme-btn" style="position: fixed; right: 20px; bottom: 20px; z-index: 1000; background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));"> 🎨 </button>
+  <div id="theme-panel" class="theme-panel hidden">
+   <h3 class="text-xl font-bold mb-4 text-gray-800">🎨 Pengaturan Tema</h3>
+   <div class="mb-6"><label class="flex items-center justify-between mb-3"> <span class="text-gray-700 font-semibold">❄️ Efek Salju</span> <input type="checkbox" id="snow-toggle" class="w-12 h-6"> </label>
+   </div>
+   <h4 class="font-bold text-gray-700 mb-3">Pilih Tema:</h4>
+   <div class="grid grid-cols-2 gap-3"><button class="theme-option p-3 rounded-lg border-2 border-purple-500 bg-gradient-to-r from-purple-600 to-purple-800 text-white font-semibold" data-theme="default">Default</button> <button class="theme-option p-3 rounded-lg border-2 border-pink-500 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-semibold" data-theme="neon">Neon</button> <button class="theme-option p-3 rounded-lg border-2 border-yellow-600 bg-gradient-to-r from-yellow-500 to-yellow-700 text-white font-semibold" data-theme="gold">Gold</button> <button class="theme-option p-3 rounded-lg border-2 border-purple-700 bg-gradient-to-r from-purple-900 to-pink-700 text-white font-semibold" data-theme="nebula">Nebula</button> <button class="theme-option p-3 rounded-lg border-2 border-blue-500 bg-gradient-to-r from-blue-600 to-teal-600 text-white font-semibold" data-theme="ocean">Ocean</button> <button class="theme-option p-3 rounded-lg border-2 border-gray-800 bg-gradient-to-r from-gray-900 to-gray-700 text-white font-semibold" data-theme="midnight">Midnight</button> <button class="theme-option p-3 rounded-lg border-2 border-pink-400 bg-gradient-to-r from-pink-400 to-pink-600 text-white font-semibold" data-theme="sakura">Sakura</button>
+   </div><button id="close-theme-panel" class="mt-6 w-full bg-red-500 text-white py-2 rounded-lg font-semibold hover:bg-red-600 transition"> Tutup </button>
+  </div>
+  <div id="upload-modal" class="modal hidden">
+   <div class="modal-content">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">📸 Upload Foto Dokumentasi</h2>
+    <form id="upload-form">
+     <div id="upload-area" class="upload-area">
+      <div class="text-5xl mb-3">
+       📷
+      </div>
+      <p class="text-gray-600 font-semibold">Klik untuk upload foto</p>
+      <p class="text-sm text-gray-500 mt-2">atau masukkan URL foto</p>
+     </div><input type="file" id="file-input" accept="image/*" class="hidden">
+     <div class="mt-4"><label class="block text-gray-700 font-semibold mb-2">Atau masukkan URL foto:</label> <input type="url" id="photo-url-input" placeholder="https://example.com/foto.jpg" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none">
+     </div>
+     <div id="preview-container" class="hidden"><img id="photo-preview" class="photo-preview" alt="Preview">
+     </div>
+     <div class="mt-4"><label class="block text-gray-700 font-semibold mb-2">Caption (opsional):</label> <input type="text" id="caption-input" placeholder="Deskripsi foto..." class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none">
+     </div>
+     <div id="upload-loading" class="hidden">
+      <div class="spinner"></div>
+      <p class="text-center text-gray-600">Mengupload...</p>
+     </div>
+     <div class="flex gap-3 mt-6"><button type="submit" id="submit-upload" class="flex-1 bg-gradient-to-r from-purple-600 to-purple-800 text-white py-3 rounded-lg font-bold hover:scale-105 transition"> Upload Foto 📤 </button> <button type="button" id="cancel-upload" class="flex-1 bg-gray-400 text-white py-3 rounded-lg font-bold hover:bg-gray-500 transition"> Batal </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <nav class="gradient-bg text-white py-4 px-6 fixed w-full top-0 z-50 shadow-lg">
+   <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+     <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center overflow-hidden p-1 shadow-lg"><img src="https://files.catbox.moe/iso8ak.png" alt="Logo OSIS" class="w-full h-full object-contain" style="mix-blend-mode: multiply;">
+     </div>
+     <div>
+      <h1 id="site-title" class="text-xl font-bold">OSIS SMPN 8 Prabumulih</h1>
+      <p id="tagline" class="text-xs opacity-90">Jl. Nigata No.001 Kelurahan Sukajadi Kecamatan Prabumulih Timur </p>
+     </div>
+    </div>
+    <div class="hidden md:flex space-x-6"><a href="#home" class="nav-link hover:text-gray-200">Beranda</a> <a href="#about" class="nav-link hover:text-gray-200">Tentang</a> <a href="#struktur" class="nav-link hover:text-gray-200">Struktur</a> <a href="#bidang" class="nav-link hover:text-gray-200">7 Bidang</a> <a href="#program" class="nav-link hover:text-gray-200">Program</a> <a href="#galeri" class="nav-link hover:text-gray-200">Galeri</a>
+    </div><button id="mobile-menu-btn" class="md:hidden text-white">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+     </svg></button>
+   </div>
+   <div id="mobile-menu" class="mobile-menu"><a href="#home" class="text-white">Beranda</a> <a href="#about" class="text-white">Tentang</a> <a href="#struktur" class="text-white">Struktur</a> <a href="#bidang" class="text-white">7 Bidang</a> <a href="#program" class="text-white">Program</a> <a href="#galeri" class="text-white">Galeri</a>
+   </div>
+  </nav>
+  <section id="home" class="gradient-bg text-white min-h-full flex items-center justify-center relative overflow-hidden" style="padding-top: 80px; padding-bottom: 80px;">
+   <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-20 left-20 w-64 h-64 bg-white rounded-full floating"></div>
+    <div class="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full floating" style="animation-delay: 1s;"></div>
+   </div>
+   <div class="text-center z-10 px-6">
+    <div class="mb-6">
+     <div class="w-32 h-32 mx-auto bg-white rounded-full p-4 shadow-2xl floating"><img src="https://files.catbox.moe/iso8ak.png" alt="Logo OSIS" class="w-full h-full object-contain" style="mix-blend-mode: multiply;">
+     </div>
+    </div>
+    <h2 class="text-5xl md:text-7xl font-bold mb-4 text-shadow">OSIS SMPN 8</h2>
+    <h3 class="text-3xl md:text-4xl font-semibold mb-6 text-shadow">Prabumulih</h3>
+    <p class="text-xl md:text-2xl mb-8 opacity-90">Organisasi Siswa Intra Sekolah yang Kreatif, Inovatif, dan Berprestasi</p><button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})" class="bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg glow hover:scale-105 transition-transform"> Jelajahi Lebih Lanjut 🚀 </button>
+   </div>
+  </section>
+  <section class="py-16 card-themed">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+     <div class="scroll-reveal">
+      <div class="stat-number">
+       50 Peserta
+      </div>
+      <p class="mt-2">Anggota Aktif</p>
+     </div>
+     <div class="scroll-reveal">
+      <div class="stat-number">
+       Kurang Tau
+      </div>
+      <p class="mt-2">Program Kerja</p>
+     </div>
+     <div class="scroll-reveal">
+      <div class="stat-number">
+       Gatau 
+      </div>
+      <p class="mt-2">Penghargaan</p>
+     </div>
+     <div class="scroll-reveal">
+      <div class="stat-number">
+       banyak kayak nya
+      </div>
+      <p class="mt-2">Bidang OSIS</p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="about" class="py-20" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4">Tentang OSIS Kami</h2>
+     <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+     <div class="scroll-reveal">
+      <div class="card-themed p-8 rounded-3xl shadow-xl card-hover">
+       <div class="text-6xl mb-4">
+        🌟
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Visi Kami</h3>
+       <p class="leading-relaxed">Menjadi organisasi siswa yang unggul, kreatif, dan berprestasi dalam mengembangkan potensi siswa SMPN 8 Prabumulih.</p>
+      </div>
+     </div>
+     <div class="scroll-reveal">
+      <div class="card-themed p-8 rounded-3xl shadow-xl card-hover">
+       <div class="text-6xl mb-4">
+        🎯
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Misi Kami</h3>
+       <ul class="space-y-2">
+        <li>✓ Mengembangkan kreativitas siswa</li>
+        <li>✓ Membangun karakter kepemimpinan</li>
+        <li>✓ Meningkatkan prestasi akademik dan non-akademik</li>
+        <li>✓ Menciptakan lingkungan sekolah yang harmonis</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="struktur" class="py-20 card-themed">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4">Struktur Organisasi</h2>
+     <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-4"></div>
+     <p class="text-lg">Kepengurusan OSIS Periode 2024/2025</p>
+    </div>
+    <div class="max-w-5xl mx-auto">
+     <div class="scroll-reveal">
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+       <div class="bg-gradient-to-br from-purple-100 to-blue-100 p-6 rounded-2xl shadow-lg card-hover text-center">
+        <div class="text-5xl mb-3">
+         👨‍🏫
+        </div>
+        <h3 class="font-bold text-xl text-gray-800 mb-1">Pembina OSIS 1</h3>
+        <p id="pembina-1-name" class="text-purple-600 font-semibold text-lg">Pa'i S.Pd</p>
+       </div>
+       <div class="bg-gradient-to-br from-purple-100 to-blue-100 p-6 rounded-2xl shadow-lg card-hover text-center">
+        <div class="text-5xl mb-3">
+         👩‍🏫
+        </div>
+        <h3 class="font-bold text-xl text-gray-800 mb-1">Pembina OSIS 2</h3>
+        <p id="pembina-2-name" class="text-purple-600 font-semibold text-lg">Eli Rohasana S.Pd</p>
+       </div>
+      </div>
+      <div class="org-chart-line"></div>
+     </div>
+     <div class="scroll-reveal">
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+       <div class="bg-gradient-to-br from-yellow-100 to-orange-100 p-8 rounded-2xl shadow-xl card-hover text-center">
+        <div class="text-6xl mb-4">
+         👑
+        </div>
+        <h3 class="font-bold text-2xl text-gray-800 mb-2">Ketua OSIS</h3>
+        <p id="ketua-name" class="text-orange-600 font-bold text-xl">Afifah Nahda Rafanda</p>
+        <p class="text-gray-600 text-sm mt-2">Kelas VIII.2</p>
+       </div>
+       <div class="bg-gradient-to-br from-green-100 to-teal-100 p-8 rounded-2xl shadow-xl card-hover text-center">
+        <div class="text-6xl mb-4">
+         🤝
+        </div>
+        <h3 class="font-bold text-2xl text-gray-800 mb-2">Wakil Ketua OSIS</h3>
+        <p id="wakil-ketua-name" class="text-teal-600 font-bold text-xl">Nikam Oven Junabel Durilas</p>
+        <p class="text-gray-600 text-sm mt-2">Kelas VIII.2</p>
+       </div>
+      </div>
+      <div class="org-chart-line"></div>
+     </div>
+     <div class="scroll-reveal mb-8">
+      <div class="bg-gradient-to-br from-pink-100 to-rose-100 p-8 rounded-2xl shadow-xl card-hover text-center max-w-md mx-auto">
+       <div class="text-6xl mb-4">
+        📝
+       </div>
+       <h3 class="font-bold text-2xl text-gray-800 mb-2">Sekretaris 1</h3>
+       <p id="sekretaris-name" class="text-pink-600 font-bold text-xl">Nazril Ilham</p>
+       <p class="text-gray-600 text-sm mt-2">Kelas VIII.1</p>
+      </div>
+      <div class="org-chart-line"></div>
+     </div>
+     <div class="scroll-reveal">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-gradient-to-br from-blue-100 to-indigo-100 p-8 rounded-2xl shadow-xl card-hover text-center">
+        <div class="text-6xl mb-4">
+         ✏️
+        </div>
+        <h3 class="font-bold text-2xl text-gray-800 mb-2">Sekretaris 2</h3> 
+         <p id="sekretaris-name" class="text-pink-600 font-bold text-xl">Dzakiah Rafifah Artanti</p>
+         <p class="text-gray-600 text-sm mt-2">Kelas VIII.1</p>
+         </div>
+         <div class="org-chart-line"></div>
+         </div>
+         <div class="scroll-reveal">
+         <div class="grid md:grid-cols-2 gap-6">
+         <div class="bg-gradient-to-br from-blue-100 to-indigo-100 p-8 rounded-2xl shadow-xl card-hover text-center">
+         <div class="text-6xl mb-4">
+         💰
+         </div>
+        <h3 class="font-bold text-2xl text-gray-800 mb-2">Bendahara 1</h3>
+        <p id="bendahara-1-name" class="text-blue-600 font-bold text-xl">Muhammad Nail Faeyza</p>
+        <p class="text-gray-600 text-sm mt-2">Kelas VIII.2</p>
+       </div>
+       <div class="bg-gradient-to-br from-cyan-100 to-blue-100 p-8 rounded-2xl shadow-xl card-hover text-center">
+        <div class="text-6xl mb-4">
+         💵
+        </div>
+        <h3 class="font-bold text-2xl text-gray-800 mb-2">Bendahara 2</h3>
+        <p id="bendahara-2-name" class="text-cyan-600 font-bold text-xl">Haziqah Adira Putri</p>
+        <p class="text-gray-600 text-sm mt-2">Kelas VIII.4</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- 7 BIDANG OSIS SECTION -->
+  <section id="bidang" class="py-20" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4">7 Bidang OSIS</h2>
+     <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-4"></div>
+     <p class="text-lg">Struktur Bidang Kepengurusan Lengkap</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Bidang 1 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        🕌
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-purple-600">BIDANG 1</h3>
+       <p class="text-lg font-semibold">Keagamaan</p>
+      </div>
+      <div class="border-t-2 border-purple-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-1-ketua" class="font-bold text-purple-700">Nabila</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-1-wakil" class="font-bold text-purple-600">Ridho</p>
+       </div>
+      </div>
+     </div><!-- Bidang 2 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        💖
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-pink-600">BIDANG 2</h3>
+       <p class="text-lg font-semibold">Lingkungan</p>
+      </div>
+      <div class="border-t-2 border-pink-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-2-ketua" class="font-bold text-pink-700">Andini</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-2-wakil" class="font-bold text-pink-600">Syahira</p>
+       </div>
+      </div>
+     </div><!-- Bidang 3 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        🇮🇩
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-red-600">BIDANG 3</h3>
+       <p class="text-lg font-semibold">Kepemimpinan</p>
+      </div>
+      <div class="border-t-2 border-red-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-3-ketua" class="font-bold text-red-700">Putri Maurin</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-3-wakil" class="font-bold text-red-600">Dzavhyno</p>
+       </div>
+      </div>
+     </div><!-- Bidang 4 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        🏆
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-yellow-600">BIDANG 4</h3>
+       <p class="text-lg font-semibold">Akademik</p>
+      </div>
+      <div class="border-t-2 border-yellow-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-4-ketua" class="font-bold text-yellow-700">Haikal</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-4-wakil" class="font-bold text-yellow-600">Jihan</p>
+       </div>
+      </div>
+     </div><!-- Bidang 5 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        🛠
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-green-600">BIDANG 5</h3>
+       <p class="text-lg font-semibold">Kesenian & Kebudayaan</p>
+      </div>
+      <div class="border-t-2 border-green-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-5-ketua" class="font-bold text-green-700">Hanny</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-5-wakil" class="font-bold text-green-600">Nayla</p>
+       </div>
+      </div>
+     </div><!-- Bidang 6 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        📸
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-blue-600">BIDANG 6</h3>
+       <p class="text-lg font-semibold">Dokumentasi</p>
+      </div>
+      <div class="border-t-2 border-blue-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-6-ketua" class="font-bold text-blue-700">Deska</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-6-wakil" class="font-bold text-blue-600">Nadya</p>
+       </div>
+      </div>
+     </div><!-- Bidang 7 -->
+     <div class="bidang-card card-themed p-6 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-center mb-4">
+       <div class="text-6xl mb-3">
+        🎾
+       </div>
+       <h3 class="text-xl font-bold mb-2 text-indigo-600">BIDANG 7</h3>
+       <p class="text-lg font-semibold">Olahraga</p>
+      </div>
+      <div class="border-t-2 border-indigo-200 pt-4 mt-4">
+       <div class="mb-3">
+        <p class="text-sm text-gray-500 mb-1">Ketua Bidang</p>
+        <p id="bidang-7-ketua" class="font-bold text-indigo-700">Alza</p>
+       </div>
+       <div>
+        <p class="text-sm text-gray-500 mb-1">Wakil Ketua Bidang</p>
+        <p id="bidang-7-wakil" class="font-bold text-indigo-600">Isaura</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="program" class="py-20 card-themed">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4">Program Kerja Unggulan</h2>
+     <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+     <div class="card-themed p-8 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-6xl mb-4">
+       🎭
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Festival Seni</h3>
+      <p class="mb-4">Pentas seni tahunan menampilkan bakat siswa dalam musik, tari, dan drama.</p><span class="inline-block bg-purple-100 text-purple-600 px-4 py-2 rounded-full text-sm font-semibold">Tahunan</span>
+     </div>
+     <div class="card-themed p-8 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-6xl mb-4">
+       🏆
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Olimpiade Sekolah</h3>
+      <p class="mb-4">Kompetisi akademik antar kelas untuk meningkatkan prestasi siswa.</p><span class="inline-block bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold">Semester</span>
+     </div>
+     <div class="card-themed p-8 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-6xl mb-4">
+       🌱
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Go Green</h3>
+      <p class="mb-4">Program peduli lingkungan dengan menanam pohon dan pengelolaan sampah.</p><span class="inline-block bg-green-100 text-green-600 px-4 py-2 rounded-full text-sm font-semibold">Bulanan</span>
+     </div>
+     <div class="card-themed p-8 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-6xl mb-4">
+       📖
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Literasi Ceria</h3>
+      <p class="mb-4">Gerakan membaca buku dan menulis karya untuk meningkatkan literasi.</p><span class="inline-block bg-yellow-100 text-yellow-600 px-4 py-2 rounded-full text-sm font-semibold">Mingguan</span>
+     </div>
+     <div class="card-themed p-8 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-6xl mb-4">
+       🤲
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Bakti Sosial</h3>
+      <p class="mb-4">Kegiatan peduli sesama melalui donasi dan kunjungan sosial.</p><span class="inline-block bg-red-100 text-red-600 px-4 py-2 rounded-full text-sm font-semibold">Triwulan</span>
+     </div>
+     <div class="card-themed p-8 rounded-3xl shadow-xl card-hover scroll-reveal">
+      <div class="text-6xl mb-4">
+       💻
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Workshop Digital</h3>
+      <p class="mb-4">Pelatihan keterampilan digital dan teknologi untuk masa depan.</p><span class="inline-block bg-indigo-100 text-indigo-600 px-4 py-2 rounded-full text-sm font-semibold">Bulanan</span>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="galeri" class="py-20" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4">Galeri Dokumentasi</h2>
+     <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-6"></div><button id="open-upload" class="bg-gradient-to-r from-purple-600 to-purple-800 text-white px-8 py-3 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-lg"> 📸 Upload Foto Baru </button>
+    </div>
+    <div id="photo-slider-section" class="mb-12 scroll-reveal">
+     <div class="slider-container"><button class="slider-btn prev" id="slider-prev">‹</button> <button class="slider-btn next" id="slider-next">›</button>
+      <div class="slider-track" id="slider-track"></div>
+     </div>
+     <div class="flex justify-center mt-6 gap-2" id="slider-dots"></div>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+     <div class="bg-gradient-to-br from-red-400 to-pink-500 h-64 rounded-3xl shadow-xl card-hover flex items-center justify-center text-white scroll-reveal">
+      <div class="text-center">
+       <div class="text-6xl mb-2">
+        📸
+       </div>
+       <p class="font-bold">Upacara Bendera</p>
+      </div>
+     </div>
+     <div class="bg-gradient-to-br from-blue-400 to-indigo-500 h-64 rounded-3xl shadow-xl card-hover flex items-center justify-center text-white scroll-reveal">
+      <div class="text-center">
+       <div class="text-6xl mb-2">
+        🎤
+       </div>
+       <p class="font-bold">Lomba Pidato</p>
+      </div>
+     </div>
+     <div class="bg-gradient-to-br from-green-400 to-teal-500 h-64 rounded-3xl shadow-xl card-hover flex items-center justify-center text-white scroll-reveal">
+      <div class="text-center">
+       <div class="text-6xl mb-2">
+        🏃
+       </div>
+       <p class="font-bold">Jalan Sehat</p>
+      </div>
+     </div>
+     <div class="bg-gradient-to-br from-yellow-400 to-orange-500 h-64 rounded-3xl shadow-xl card-hover flex items-center justify-center text-white scroll-reveal">
+      <div class="text-center">
+       <div class="text-6xl mb-2">
+        🎨
+       </div>
+       <p class="font-bold">Pameran Seni</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer class="gradient-bg text-white py-12">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+     <div>
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-12 h-12 bg-white rounded-full p-2"><img src="https://files.catbox.moe/iso8ak.png" alt="Logo OSIS" class="w-full h-full object-contain" style="mix-blend-mode: multiply;">
+       </div>
+       <h3 class="text-2xl font-bold">OSIS SMPN 8</h3>
+      </div>
+      <p class="opacity-90">Organisasi Siswa Intra Sekolah yang berkomitmen membangun generasi unggul dan berprestasi.</p>
+     </div>
+     <div>
+      <h3 class="text-xl font-bold mb-4">Kontak</h3>
+      <p class="opacity-90 mb-2">📍 Jl. Nigata No.001 Kelurahan Sukajadi Kecamatan Prabumulih Timur</p>
+      <p class="opacity-90 mb-2">📧 osisspendelprabumulih</p>
+      <p class="opacity-90">📞 YTTA</p>
+     </div>
+     <div>
+      <h3 class="text-xl font-bold mb-4">Media Sosial</h3>
+      <div class="flex space-x-4"><a href="#" class="text-4xl hover:scale-110 transition-transform">📘</a> <a href="#" class="text-4xl hover:scale-110 transition-transform">📷</a> <a href="#" class="text-4xl hover:scale-110 transition-transform">▶️</a> <a href="#" class="text-4xl hover:scale-110 transition-transform">🐦</a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-white border-opacity-20 pt-8 text-center">
+     <p class="opacity-90">© 2025 OSIS SMPN 8 Prabumulih. Dibuat dengan ❤️ untuk generasi masa depan.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        const defaultConfig = {
+            site_title: "OSIS SMPN 8 Prabumulih",
+            tagline: "Bersama Membangun Generasi Unggul",
+            pembina_1_name: "Pa'i S.Pd",
+            pembina_2_name: "Eli Rohasana S.Pd",
+            ketua_name: "Afifah Nahda Rafanda",
+            wakil_ketua_name: "Nikam Oven Junabel Durilas",
+            sekretaris_1_name: "Nazril Ilham",
+            sekretaris_2_name: "Dzakiah Rafifaj Artanti",
+            bendahara_1_name: "Muhammad Nail Faeyza",
+            bendahara_2_name: "Haziqah Adira Putri",
+            bidang_1_ketua: "Nabila",
+            bidang_1_wakil: "Ridho",
+            bidang_2_ketua: "Andini",
+            bidang_2_wakil: "Syahira",
+            bidang_3_ketua: "Putri Maurin",
+            bidang_3_wakil: "Dzavhyno",
+            bidang_4_ketua: "Haikal",
+            bidang_4_wakil: "Jihan",
+            bidang_5_ketua: "Hanny",
+            bidang_5_wakil: "Nayla",
+            bidang_6_ketua: "Deska",
+            bidang_6_wakil: "Nadya",
+            bidang_7_ketua: "Alza",
+            bidang_7_wakil: "Isaura"
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+            document.getElementById('pembina-1-name').textContent = config.pembina_1_name || defaultConfig.pembina_1_name;
+            document.getElementById('pembina-2-name').textContent = config.pembina_2_name || defaultConfig.pembina_2_name;
+            document.getElementById('ketua-name').textContent = config.ketua_name || defaultConfig.ketua_name;
+            document.getElementById('wakil-ketua-name').textContent = config.wakil_ketua_name || defaultConfig.wakil_ketua_name;
+            document.getElementById('sekretaris-name').textContent = config.sekretaris_name || defaultConfig.sekretaris_name;
+            document.getElementById('bendahara-1-name').textContent = config.bendahara_1_name || defaultConfig.bendahara_1_name;
+            document.getElementById('bendahara-2-name').textContent = config.bendahara_2_name || defaultConfig.bendahara_2_name;
+            
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById(`bidang-${i}-ketua`).textContent = config[`bidang_${i}_ketua`] || defaultConfig[`bidang_${i}_ketua`];
+                document.getElementById(`bidang-${i}-wakil`).textContent = config[`bidang_${i}_wakil`] || defaultConfig[`bidang_${i}_wakil`];
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            const values = new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["tagline", config.tagline || defaultConfig.tagline],
+                ["pembina_1_name", config.pembina_1_name || defaultConfig.pembina_1_name],
+                ["pembina_2_name", config.pembina_2_name || defaultConfig.pembina_2_name],
+                ["ketua_name", config.ketua_name || defaultConfig.ketua_name],
+                ["wakil_ketua_name", config.wakil_ketua_name || defaultConfig.wakil_ketua_name],
+                ["sekretaris_name", config.sekretaris_name || defaultConfig.sekretaris_name],
+                ["bendahara_1_name", config.bendahara_1_name || defaultConfig.bendahara_1_name],
+                ["bendahara_2_name", config.bendahara_2_name || defaultConfig.bendahara_2_name]
+            ]);
+            
+            for (let i = 1; i <= 7; i++) {
+                values.set(`bidang_${i}_ketua`, config[`bidang_${i}_ketua`] || defaultConfig[`bidang_${i}_ketua`]);
+                values.set(`bidang_${i}_wakil`, config[`bidang_${i}_wakil`] || defaultConfig[`bidang_${i}_wakil`]);
+            }
+            
+            return values;
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        let photos = [];
+        let currentSlide = 0;
+        let snowInterval = null;
+
+        const dataHandler = {
+            onDataChanged(data) {
+                photos = data;
+                renderSlider();
+            }
+        };
+
+        async function initDataSDK() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize Data SDK");
+                }
+            }
+        }
+
+        function renderSlider() {
+            const sliderTrack = document.getElementById('slider-track');
+            const sliderDots = document.getElementById('slider-dots');
+            
+            if (photos.length === 0) {
+                sliderTrack.innerHTML = `
+                    <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                        <div class="text-center text-white">
+                            <div class="text-8xl mb-4">📸</div>
+                            <h3 class="text-3xl font-bold mb-2">Belum Ada Foto</h3>
+                            <p class="text-xl">Upload foto dokumentasi pertama Anda!</p>
+                        </div>
+                    </div>
+                `;
+                sliderDots.innerHTML = '';
+                return;
+            }
+
+            sliderTrack.innerHTML = photos.map((photo, index) => `
+                <div class="slide" style="background-image: url('${photo.photo_url}');">
+                    <div class="slide-caption">
+                        <h3 class="text-2xl font-bold mb-2">${photo.caption || 'Dokumentasi OSIS'}</h3>
+                        <p class="text-sm opacity-90">${new Date(photo.uploaded_at).toLocaleDateString('id-ID', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                        })}</p>
+                        <button onclick="deletePhoto('${photo.__backendId}')" class="mt-3 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+                            🗑️ Hapus Foto
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            sliderDots.innerHTML = photos.map((_, index) => `
+                <button class="w-3 h-3 rounded-full ${index === 0 ? 'bg-purple-600' : 'bg-gray-300'}" onclick="goToSlide(${index})"></button>
+            `).join('');
+
+            currentSlide = 0;
+            updateSliderPosition();
+        }
+
+        function updateSliderPosition() {
+            const sliderTrack = document.getElementById('slider-track');
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            const dots = document.querySelectorAll('#slider-dots button');
+            dots.forEach((dot, index) => {
+                dot.className = `w-3 h-3 rounded-full ${index === currentSlide ? 'bg-purple-600' : 'bg-gray-300'}`;
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSliderPosition();
+        }
+
+        document.getElementById('slider-prev').addEventListener('click', () => {
+            currentSlide = currentSlide > 0 ? currentSlide - 1 : photos.length - 1;
+            updateSliderPosition();
+        });
+
+        document.getElementById('slider-next').addEventListener('click', () => {
+            currentSlide = currentSlide < photos.length - 1 ? currentSlide + 1 : 0;
+            updateSliderPosition();
+        });
+
+        setInterval(() => {
+            if (photos.length > 0) {
+                currentSlide = (currentSlide + 1) % photos.length;
+                updateSliderPosition();
+            }
+        }, 5000);
+
+        async function deletePhoto(backendId) {
+            const photo = photos.find(p => p.__backendId === backendId);
+            if (!photo) return;
+
+            const confirmDiv = document.createElement('div');
+            confirmDiv.className = 'modal';
+            confirmDiv.innerHTML = `
+                <div class="modal-content text-center">
+                    <h3 class="text-2xl font-bold mb-4">Hapus Foto?</h3>
+                    <p class="mb-6">Foto ini akan dihapus secara permanen.</p>
+                    <div class="flex gap-3">
+                        <button id="confirm-delete" class="flex-1 bg-red-500 text-white py-3 rounded-lg font-bold hover:bg-red-600">Ya, Hapus</button>
+                        <button id="cancel-delete" class="flex-1 bg-gray-400 text-white py-3 rounded-lg font-bold hover:bg-gray-500">Batal</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(confirmDiv);
+
+            document.getElementById('confirm-delete').addEventListener('click', async () => {
+                const result = await window.dataSdk.delete(photo);
+                if (result.isOk) {
+                    showToast('Foto berhasil dihapus! 🗑️', 'success');
+                } else {
+                    showToast('Gagal menghapus foto', 'error');
+                }
+                confirmDiv.remove();
+            });
+
+            document.getElementById('cancel-delete').addEventListener('click', () => {
+                confirmDiv.remove();
+            });
+        }
+
+        document.getElementById('open-upload').addEventListener('click', () => {
+            if (photos.length >= 999) {
+                showToast('Maksimum 999 foto tercapai. Hapus beberapa foto terlebih dahulu.', 'error');
+                return;
+            }
+            document.getElementById('upload-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('cancel-upload').addEventListener('click', () => {
+            document.getElementById('upload-modal').classList.add('hidden');
+            resetUploadForm();
+        });
+
+        document.getElementById('upload-area').addEventListener('click', () => {
+            document.getElementById('file-input').click();
+        });
+
+        document.getElementById('file-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    document.getElementById('photo-preview').src = event.target.result;
+                    document.getElementById('preview-container').classList.remove('hidden');
+                    document.getElementById('photo-url-input').value = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('photo-url-input').addEventListener('input', (e) => {
+            const url = e.target.value;
+            if (url) {
+                document.getElementById('photo-preview').src = url;
+                document.getElementById('preview-container').classList.remove('hidden');
+                document.getElementById('file-input').value = '';
+            }
+        });
+
+        document.getElementById('upload-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (photos.length >= 999) {
+                showToast('Maksimum 999 foto tercapai!', 'error');
+                return;
+            }
+
+            const photoUrl = document.getElementById('photo-url-input').value || document.getElementById('photo-preview').src;
+            const caption = document.getElementById('caption-input').value;
+
+            if (!photoUrl || photoUrl === window.location.href) {
+                showToast('Pilih foto terlebih dahulu!', 'error');
+                return;
+            }
+
+            document.getElementById('upload-loading').classList.remove('hidden');
+            document.getElementById('submit-upload').disabled = true;
+
+            const result = await window.dataSdk.create({
+                photo_url: photoUrl,
+                caption: caption,
+                uploaded_at: new Date().toISOString()
+            });
+
+            document.getElementById('upload-loading').classList.add('hidden');
+            document.getElementById('submit-upload').disabled = false;
+
+            if (result.isOk) {
+                showToast('Foto berhasil diupload! 🎉', 'success');
+                document.getElementById('upload-modal').classList.add('hidden');
+                resetUploadForm();
+            } else {
+                showToast('Gagal mengupload foto. Coba lagi.', 'error');
+            }
+        });
+
+        function resetUploadForm() {
+            document.getElementById('upload-form').reset();
+            document.getElementById('preview-container').classList.add('hidden');
+            document.getElementById('file-input').value = '';
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            document.getElementById('theme-panel').classList.toggle('hidden');
+        });
+
+        document.getElementById('close-theme-panel').addEventListener('click', () => {
+            document.getElementById('theme-panel').classList.add('hidden');
+        });
+
+        document.querySelectorAll('.theme-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.dataset.theme;
+                applyTheme(theme);
+            });
+        });
+
+        function applyTheme(theme) {
+            document.body.classList.remove('theme-neon', 'theme-gold', 'theme-nebula', 'theme-ocean', 'theme-midnight', 'theme-sakura');
+            
+            if (theme !== 'default') {
+                document.body.classList.add(`theme-${theme}`);
+            }
+            
+            showToast(`Tema ${theme.charAt(0).toUpperCase() + theme.slice(1)} diterapkan! 🎨`, 'success');
+        }
+
+        document.getElementById('snow-toggle').addEventListener('change', (e) => {
+            if (e.target.checked) {
+                startSnow();
+                showToast('Efek salju diaktifkan! ❄️', 'success');
+            } else {
+                stopSnow();
+                showToast('Efek salju dinonaktifkan', 'success');
+            }
+        });
+
+        function startSnow() {
+            snowInterval = setInterval(() => {
+                createSnowflake();
+            }, 200);
+        }
+
+        function stopSnow() {
+            if (snowInterval) {
+                clearInterval(snowInterval);
+                snowInterval = null;
+            }
+            document.querySelectorAll('.snowflake').forEach(flake => flake.remove());
+        }
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.textContent = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 1.5 + 0.5 + 'em';
+            
+            document.getElementById('snow-container').appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.background = `rgba(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255}, 0.3)`;
+                particle.style.animation = `floating ${Math.random() * 3 + 2}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                document.getElementById('mobile-menu').classList.remove('active');
+            });
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', () => {
+            createParticles();
+            revealOnScroll();
+            initDataSDK();
+            initLoadingScreen();
+        });
+
+        // LOADING SCREEN
+        function initLoadingScreen() {
+            const loadingScreen = document.getElementById('loading-screen');
+            const loadingBar = document.getElementById('loading-bar');
+            const loadingText = document.getElementById('loading-text');
+            let progress = 0;
+
+            const loadingInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+
+                loadingBar.style.width = progress + '%';
+                loadingText.textContent = Math.floor(progress) + '%';
+
+                if (progress >= 100) {
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }, 300);
+                }
+            }, 200);
+        }
+
+        // MUSIC PLAYER
+        const audioPlayer = document.getElementById('audio-player');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicSettings = document.getElementById('music-settings');
+        const musicControls = document.getElementById('music-controls');
+        const musicUrl = document.getElementById('music-url');
+        const saveMusic = document.getElementById('save-music');
+        const volumeControl = document.getElementById('volume-control');
+        const volumeText = document.getElementById('volume-text');
+        let isPlaying = false;
+
+        // Load saved music URL from localStorage
+        const savedMusicUrl = localStorage.getItem('osisMusic');
+        const savedVolume = localStorage.getItem('osisVolume') || 50;
+        
+        if (savedMusicUrl) {
+            audioPlayer.src = savedMusicUrl;
+            musicUrl.value = savedMusicUrl;
+        }
+        
+        audioPlayer.volume = savedVolume / 100;
+        volumeControl.value = savedVolume;
+        volumeText.textContent = savedVolume + '%';
+
+        musicToggle.addEventListener('click', () => {
+            if (!audioPlayer.src) {
+                showToast('Masukkan URL musik terlebih dahulu!', 'error');
+                musicControls.classList.remove('hidden');
+                return;
+            }
+
+            if (isPlaying) {
+                audioPlayer.pause();
+                musicToggle.textContent = '▶️';
+                isPlaying = false;
+            } else {
+                audioPlayer.play().then(() => {
+                    musicToggle.textContent = '⏸️';
+                    isPlaying = true;
+                }).catch(err => {
+                    showToast('Gagal memutar musik. Periksa URL!', 'error');
+                });
+            }
+        });
+
+        musicSettings.addEventListener('click', () => {
+            musicControls.classList.toggle('hidden');
+        });
+
+        saveMusic.addEventListener('click', () => {
+            const url = musicUrl.value.trim();
+            if (!url) {
+                showToast('Masukkan URL musik terlebih dahulu!', 'error');
+                return;
+            }
+
+            audioPlayer.src = url;
+            localStorage.setItem('osisMusic', url);
+            showToast('URL musik berhasil disimpan! 🎵', 'success');
+            musicControls.classList.add('hidden');
+            
+            // Auto play
+            audioPlayer.play().then(() => {
+                musicToggle.textContent = '⏸️';
+                isPlaying = true;
+            }).catch(err => {
+                showToast('URL musik tidak valid atau tidak dapat diputar', 'error');
+            });
+        });
+
+        volumeControl.addEventListener('input', (e) => {
+            const volume = e.target.value;
+            audioPlayer.volume = volume / 100;
+            volumeText.textContent = volume + '%';
+            localStorage.setItem('osisVolume', volume);
+        });
+
+        // Auto resume music when page loads if it was playing
+        audioPlayer.addEventListener('ended', () => {
+            musicToggle.textContent = '▶️';
+            isPlaying = false;
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a21325d6053b573',t:'MTc2MzczODY5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
